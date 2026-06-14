@@ -1,0 +1,10 @@
+File upload selected/no file chosen fix
+
+Changed MainActivity.java WebView file chooser:
+- Uses ACTION_OPEN_DOCUMENT with CATEGORY_OPENABLE for reliable Android gallery/file picker result.
+- Grants read URI permission to WebView.
+- Reads both data.getData() and ClipData results manually.
+- Keeps temporary/persistable read permission when available.
+- Defaults to image/* when the website input uses only .jpg/.png extensions.
+
+Build the project as normal release APK/AAB and install this new APK. The web admin page does not need a change for this fix.

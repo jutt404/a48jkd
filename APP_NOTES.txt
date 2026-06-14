@@ -1,0 +1,13 @@
+Arrty Trails Admin Android App v1.0.1
+
+Fixed in this project:
+1. Add New Artwork upload now works inside the APK WebView using Android file picker.
+2. App JavaScript error dialogs no longer show the default browser-style title like "https://arrtytrails.site says". Error messages show under "App Error System".
+3. Version updated to 1.0.1 with versionCode 101.
+4. Pull-down refresh remains enabled.
+5. Links for https://arrtytrails.site/ and https://www.arrtytrails.site/ are registered to open in this app.
+6. Permissions remain minimal: INTERNET, ACCESS_NETWORK_STATE, POST_NOTIFICATIONS only.
+
+Important:
+- To make every arrtytrails.site link open automatically in this app on Android 12+, upload a correct Digital Asset Links assetlinks.json file generated from your final signed app certificate SHA-256.
+- Play Protect/virus warnings are usually caused by debug/unknown-source signing or suspicious permissions. This project has no storage, SMS, contacts, install packages, camera, overlay, or accessibility permissions. Build a release signed APK/AAB using your own keystore or Play App Signing.

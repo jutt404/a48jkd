@@ -1,0 +1,34 @@
+workflows:
+  arrty-admin-notifier-debug:
+    name: Arrty Trails Admin Notifier APK
+    max_build_duration: 60
+    environment:
+      java: 17
+
+    scripts:
+      - name: Show project files
+        script: |
+          ls -la
+          ls -la app
+          ls -la app/src/main/java/com/arrtytrails/admin
+
+      - name: Set Android SDK location
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+
+      - name: Make Gradle executable
+        script: |
+          chmod +x ./gradlew
+
+      - name: Build Debug APK
+        script: |
+          set +e
+          ./gradlew assembleDebug --stacktrace 2>&1 | tee build-log.txt
+          STATUS=${PIPESTATUS[0]}
+          echo "----- IMPORTANT ERROR LINES -----"
+          grep -n -B 8 -A 35 -E "FAILURE:|What went wrong|Execution failed|No matching client|error:|AAPT|Could not|Duplicate class|Cannot find|package .* does not exist|BUILD FAILED" build-log.txt || true
+          exit $STATUS
+
+    artifacts:
+      - app/build/outputs/**/*.apk
+      - build-log.txt
